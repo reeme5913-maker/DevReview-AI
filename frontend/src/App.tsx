@@ -1,10 +1,49 @@
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Layout from "./components/Layout";
+import Page from "./pages/Page";
 import "./App.css";
 
 function App() {
   return (
-    <div>
-      <h1>DevReview-AI</h1>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<Page title="Landing Page" />} />
+          <Route path="/login" element={<Page title="Authentication" />} />
+          <Route path="/dashboard" element={<Page title="Dashboard" />} />
+          <Route
+            path="/upload"
+            element={<Page title="Upload Code for AI Review" />}
+          />
+          <Route
+            path="/review"
+            element={<Page title="AI Code Review & Findings" />}
+          />
+          <Route
+            path="/docs"
+            element={<Page title="Automated Documentation" />}
+          />
+          <Route
+            path="/tests"
+            element={<Page title="Generated Unit Test Suites" />}
+          />
+          <Route
+            path="/projects"
+            element={<Page title="Team Projects Catalog" />}
+          />
+          <Route
+            path="/team"
+            element={<Page title="Team Members & Permissions" />}
+          />
+          <Route path="/github" element={<Page title="GitHub CI/CD" />} />
+          <Route
+            path="/portfolio"
+            element={<Page title="Developer Portfolio" />}
+          />
+          <Route path="/settings" element={<Page title="Settings" />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
 
