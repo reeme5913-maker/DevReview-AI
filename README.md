@@ -29,11 +29,11 @@ Graduation capstone project, Digital Egypt Pioneers Initiative (DEPI).
 
 ## Team
 
-| Name | Role |
-| ---- | ---- |
-|      |      |
-|      |      |
-|      |      |
-|      |      |
-|      |      |
-|      |      |
+| Name                | Role                        |
+| ------------------- | --------------------------- |
+| Reem Ehab           | Frontend Lead               |
+| Sama Hany           | Frontend - Visualization/UI |
+| Mohamed Emad        | Backend - API               |
+| Hazem Ehab          | Backend - Security          |
+| Roaa Yasser         | AI / Prompt Engineering     |
+| Malak Mohamed Rabia | QA + DevOps + Docs          |
