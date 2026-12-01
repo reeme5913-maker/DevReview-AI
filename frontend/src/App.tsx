@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Layout from "./components/Layout";
 import Page from "./pages/Page";
 import Login from "./pages/Login";
+import Dashboard from './pages/Dashboard'
 import "./App.css";
 
 function App() {
@@ -11,7 +12,7 @@ function App() {
         <Route element={<Layout />}>
           <Route path="/" element={<Page title="Landing Page" />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/dashboard" element={<Page title="Dashboard" />} />
+          <Route path="/dashboard" element={<Dashboard />} />
           <Route
             path="/upload"
             element={<Page title="Upload Code for AI Review" />}
