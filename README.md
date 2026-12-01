@@ -17,7 +17,7 @@ Graduation capstone project, Digital Egypt Pioneers Initiative (DEPI).
 
 - **Frontend:** React, TypeScript, Vite
 - **Backend:** Node.js, Express
-- **Database:** PostgreSQL
+- **Database:** MongoDB
 - **DevOps:** Docker Compose, GitHub
 - **Testing:** Jest, React Testing Library
 
