@@ -6,6 +6,7 @@ import Dashboard from "./pages/Dashboard";
 import Upload from "./pages/Upload";
 import Review from "./pages/Review";
 import Landing from "./pages/Landing";
+import Docs from "./pages/Docs";
 import "./App.css";
 
 function App() {
@@ -18,10 +19,7 @@ function App() {
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/upload" element={<Upload />} />
           <Route path="/review" element={<Review />} />
-          <Route
-            path="/docs"
-            element={<Page title="Automated Documentation" />}
-          />
+          <Route path="/docs" element={<Docs />} />
           <Route
             path="/tests"
             element={<Page title="Generated Unit Test Suites" />}
