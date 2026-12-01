@@ -1,0 +1,30 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: devreview-mongo
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+
+  backend:
+    build: ./backend
+    container_name: devreview-backend
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      MONGO_URI: mongodb://mongo:27017/devreview
+    depends_on:
+      - mongo
+
+  frontend:
+    build: ./frontend
+    container_name: devreview-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  mongo-data:
