@@ -1,0 +1,149 @@
+.review-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+}
+
+.review-header-text {
+  flex: 1;
+}
+
+.review-header-text h2 {
+  margin: 0 0 4px;
+}
+
+.review-header-text p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.review-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.review-btn {
+  padding: 9px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #0f172a;
+  font-size: 14px;
+  background: #fff;
+}
+
+.review-btn:hover {
+  background: #f1f5f9;
+}
+
+.review-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 16px;
+}
+
+.review-panel {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.review-panel h3 {
+  margin: 0 0 14px;
+}
+
+.code-block {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 10px;
+  padding: 16px;
+  margin: 0;
+  overflow-x: auto;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+}
+
+.code-line {
+  display: flex;
+  gap: 14px;
+  white-space: pre;
+}
+
+.line-number {
+  color: #64748b;
+  width: 24px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.review-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.finding {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  border: 2px solid;
+}
+
+.finding h4 {
+  margin: 4px 0;
+}
+
+.finding p {
+  margin: 0;
+  font-size: 13px;
+  color: #475569;
+}
+
+.finding-tag {
+  font-size: 11px !important;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.finding.warning {
+  border-color: #f59e0b;
+}
+
+.finding.warning .finding-tag {
+  color: #b45309;
+}
+
+.finding.error {
+  border-color: #ef4444;
+}
+
+.finding.error .finding-tag {
+  color: #b91c1c;
+}
+
+.finding.fix {
+  border-color: #22c55e;
+}
+
+.finding.fix .finding-tag {
+  color: #15803d;
+}
+
+.fix-code {
+  background: #0f172a;
+  color: #bbf7d0;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 10px 0 0;
+  overflow-x: auto;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+}

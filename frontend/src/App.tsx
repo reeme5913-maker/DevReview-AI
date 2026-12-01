@@ -4,6 +4,7 @@ import Page from "./pages/Page";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import Upload from "./pages/Upload";
+import Review from "./pages/Review";
 import "./App.css";
 
 function App() {
@@ -15,10 +16,7 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/upload" element={<Upload />} />
-          <Route
-            path="/review"
-            element={<Page title="AI Code Review & Findings" />}
-          />
+          <Route path="/review" element={<Review />} />
           <Route
             path="/docs"
             element={<Page title="Automated Documentation" />}
