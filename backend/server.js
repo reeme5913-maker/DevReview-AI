@@ -1,6 +1,7 @@
 
 const express = require("express");
 const snippetRoutes = require("./src/routes/snippetRoutes");
+const connectDB = require("./src/config/database");
 
 const app = express();
 const PORT = 5000;
@@ -24,7 +25,13 @@ app.get("/api/health", (req, res) => {
 // Snippets Routes
 app.use("/api/snippets", snippetRoutes);
 
-// Start Server
-app.listen(PORT, () => {
-  console.log(`DevReview AI server running on port ${PORT}`);
-});
+// Start Server After Database Connection
+const startServer = async () => {
+  await connectDB();
+
+  app.listen(PORT, () => {
+    console.log(`DevReview AI server running on port ${PORT}`);
+  });
+};
+
+startServer();
