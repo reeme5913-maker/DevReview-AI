@@ -1,0 +1,81 @@
+.tests-page {
+  max-width: 900px;
+}
+
+.tests-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.tests-header h2 {
+  margin: 0;
+}
+
+.tests-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.tests-btn {
+  padding: 9px 16px;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.tests-btn:hover {
+  background: #f1f5f9;
+}
+
+.tests-btn.primary {
+  background: #4f46e5;
+  border-color: #4f46e5;
+  color: #fff;
+}
+
+.tests-btn.primary:hover {
+  background: #4338ca;
+}
+
+.tests-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.tests-stat {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.tests-stat-value {
+  margin: 0;
+  font-size: 20px;
+  font-weight: bold;
+  color: #4f46e5;
+}
+
+.tests-stat-label {
+  margin: 4px 0 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.tests-code {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 0;
+  overflow-x: auto;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.6;
+}
