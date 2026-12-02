@@ -1,6 +1,7 @@
 const express = require("express");
 const snippetRoutes = require("./src/routes/snippetRoutes");
 const reviewRoutes = require("./src/routes/reviewRoutes");
+const authRoutes = require("./src/routes/authRoutes");
 const connectDB = require("./src/config/database");
 
 const app = express();
@@ -26,23 +27,4 @@ app.get("/api/health", (req, res) => {
 app.use("/api/snippets", snippetRoutes);
 app.use("/api/review", reviewRoutes);
 
-// Global Error Handling Middleware
-app.use((err, req, res, next) => {
-  console.error(err.stack);
-
-  res.status(err.status || 500).json({
-    success: false,
-    message: err.message || "Internal Server Error"
-  });
-});
-
-// Start Server After Database Connection
-const startServer = async () => {
-  await connectDB();
-
-  app.listen(PORT, () => {
-    console.log(`DevReview AI server running on port ${PORT}`);
-  });
-};
-
-startServer();
+app.use("/api/auth", authRoutes);
