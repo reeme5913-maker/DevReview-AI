@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import "./Review.css";
-
+import CodeMap from "../components/CodeMap";
 type Finding = {
   id: number;
   level: "warning" | "error";
@@ -150,6 +150,7 @@ function Review() {
         </div>
 
         <div className="review-side">
+          <CodeMap code={code} findings={result.findings} />
           {result.findings.length === 0 && (
             <div className="no-issues">No issues found. Great job!</div>
           )}
