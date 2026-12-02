@@ -3,8 +3,13 @@
 Base URL: `/api`
 All requests and responses use JSON, except file upload (multipart/form-data).
 Protected routes need this header: `Authorization: Bearer <token>`
+All responses use this format:
 
----
+```json
+{ "success": true, "message": "Description", "data": {} }
+```
+
+## On errors, `success` is `false` and `data` is omitted.
 
 ## Auth
 
@@ -119,33 +124,53 @@ Response (200):
 
 ---
 
-## AI Review (protected)
+## AI Review
 
-### POST /api/snippets/:id/review
+### POST /api/review
 
-Runs the AI review on a snippet. No request body.
+Analyzes a piece of code and returns the review. It does not need a saved snippet.
+
+Request:
+
+```json
+{ "title": "add.js", "code": "var a = 1\nconsole.log(a)" }
+```
+
 Response (200):
 
 ```json
 {
-  "snippetId": "s1",
-  "styleIssues": [
-    "Use const instead of var",
-    "Function name should be camelCase"
-  ],
-  "refactoringSuggestions": ["Split login() into smaller functions"],
-  "documentation": "login(): validates user credentials and returns a token...",
-  "unitTestStubs": "describe('login', () => { it('should ...', () => {}); });"
+  "success": true,
+  "message": "Code review completed",
+  "data": {
+    "score": 90,
+    "findings": [
+      {
+        "id": 1,
+        "level": "warning",
+        "title": "Use const or let instead of var",
+        "message": "var is function-scoped and can cause bugs.",
+        "line": 1
+      }
+    ],
+    "refactoringSuggestions": [
+      "Replace var with const (or let if the value changes)."
+    ],
+    "documentation": "# Module: add.js ...",
+    "unitTestStubs": "describe('add', () => { ... })"
+  }
 }
 ```
 
-### GET /api/snippets/:id/review
+Response (400) when `code` is missing:
 
-Get the latest saved review for a snippet. Same response shape as above.
+```json
+{ "success": false, "message": "Field 'code' is required" }
+```
+
+Note: the analysis is currently rule-based and can be replaced by an AI model without changing this contract.
 
 ---
-
-## Errors (all endpoints)
 
 ```json
 { "error": "Message describing what went wrong" }
