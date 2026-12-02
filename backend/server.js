@@ -26,13 +26,5 @@ app.get("/api/health", (req, res) => {
 // Snippets Routes
 app.use("/api/snippets", snippetRoutes);
 app.use("/api/review", reviewRoutes);
-app.use("/api/auth", authRoutes);// Start Server After Database Connection
-const startServer = async () => {
-  await connectDB();
 
-  app.listen(PORT, () => {
-    console.log(`DevReview AI server running on port ${PORT}`);
-  });
-};
-
-startServer();
+app.use("/api/auth", authRoutes);
