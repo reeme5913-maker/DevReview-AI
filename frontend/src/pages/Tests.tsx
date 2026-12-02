@@ -1,48 +1,52 @@
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
 import "./Tests.css";
 
-// TODO: replace with the "unitTestStubs" field of POST /api/snippets/:id/review
-const testCode = `import { verifySessionToken } from './jwt-validator'
+type TestsState = {
+  title?: string;
+  result?: { unitTestStubs: string };
+};
 
-describe('verifySessionToken', () => {
-  const secret = 'test-secret'
+// Shown only when the page is opened directly, without running a review
+const sampleStubs = `import { add } from './sample'
 
-  it('should successfully decode a valid signed token', () => {
-    const token = createToken({ id: 'u1' }, secret)
-    const result = verifySessionToken(token, secret)
-    expect(result).not.toBeNull()
+describe('add', () => {
+  it('should return the expected result for valid input', () => {
+    // TODO
   })
 
-  it('should return null for an expired token', () => {
-    const token = createExpiredToken({ id: 'u1' }, secret)
-    expect(verifySessionToken(token, secret)).toBeNull()
-  })
-
-  it('should reject a token with a wrong secret', () => {
-    const token = createToken({ id: 'u1' }, secret)
-    expect(verifySessionToken(token, 'wrong')).toBeNull()
-  })
-
-  it('should reject a malformed token', () => {
-    expect(verifySessionToken('not-a-token', secret)).toBeNull()
+  it('should handle invalid input', () => {
+    // TODO
   })
 })`;
 
 function Tests() {
-  const [status, setStatus] = useState<"idle" | "running" | "done">("idle");
+  const location = useLocation();
+  const state = location.state as TestsState | null;
 
-  const handleRun = () => {
-    setStatus("running");
-    // Simulated run for the demo. Real tests will run in the CI / Jest setup.
-    setTimeout(() => setStatus("done"), 1200);
+  const title = state?.title || "sample.ts";
+  const stubs = state?.result?.unitTestStubs || sampleStubs;
+  const [copied, setCopied] = useState(false);
+
+  const testCount = (stubs.match(/\bit\(/g) || []).length;
+  const suiteCount = (stubs.match(/\bdescribe\(/g) || []).length;
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(stubs);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      alert("Could not copy. Please copy the text manually.");
+    }
   };
 
   const handleExport = () => {
-    const blob = new Blob([testCode], { type: "text/plain" });
+    const blob = new Blob([stubs], { type: "text/plain" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "jwt-validator.spec.ts";
+    link.download = `${title.replace(/\.[jt]sx?$/, "")}.spec.ts`;
     link.click();
     URL.revokeObjectURL(url);
   };
@@ -50,10 +54,10 @@ function Tests() {
   return (
     <div className="tests-page">
       <div className="tests-header">
-        <h2>Generated Unit Test Suites</h2>
+        <h2>Generated Unit Test Suites: {title}</h2>
         <div className="tests-actions">
-          <button type="button" className="tests-btn" onClick={handleRun}>
-            {status === "running" ? "Running..." : "Run Tests"}
+          <button type="button" className="tests-btn" onClick={handleCopy}>
+            {copied ? "Copied!" : "Copy Code"}
           </button>
           <button
             type="button"
@@ -67,22 +71,20 @@ function Tests() {
 
       <div className="tests-stats">
         <div className="tests-stat">
-          <p className="tests-stat-value">
-            {status === "done" ? "4 / 4 passed" : "4 / 4"}
-          </p>
+          <p className="tests-stat-value">{testCount}</p>
           <p className="tests-stat-label">Test Cases Generated</p>
         </div>
         <div className="tests-stat">
-          <p className="tests-stat-value">Jest / Vitest</p>
-          <p className="tests-stat-label">Framework Targets</p>
+          <p className="tests-stat-value">{suiteCount}</p>
+          <p className="tests-stat-label">Functions Covered</p>
         </div>
         <div className="tests-stat">
-          <p className="tests-stat-value">94.2%</p>
-          <p className="tests-stat-label">Branch Coverage</p>
+          <p className="tests-stat-value">Jest</p>
+          <p className="tests-stat-label">Framework</p>
         </div>
       </div>
 
-      <pre className="tests-code">{testCode}</pre>
+      <pre className="tests-code">{stubs}</pre>
     </div>
   );
 }

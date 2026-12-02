@@ -122,10 +122,10 @@ function Review() {
           </p>
         </div>
         <div className="review-actions">
-          <Link to="/docs" className="review-btn">
+          <Link to="/docs" state={{ title, result }} className="review-btn">
             View Docs
           </Link>
-          <Link to="/tests" className="review-btn">
+          <Link to="/tests" state={{ title, result }} className="review-btn">
             View Tests
           </Link>
         </div>
