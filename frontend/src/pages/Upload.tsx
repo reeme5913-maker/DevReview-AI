@@ -8,6 +8,7 @@ function Upload() {
   const [language, setLanguage] = useState("typescript");
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
   const lineCount = code ? code.split("\n").length : 0;
@@ -26,16 +27,41 @@ function Upload() {
     setError("");
   };
 
-  const handleRun = () => {
+  const handleRun = async () => {
     if (!code.trim()) {
       setError("Please upload a file or paste some code first.");
       return;
     }
+
     setError("");
-    // TODO: replace with POST /api/snippets then POST /api/snippets/:id/review when the backend is ready
-    navigate("/review", {
-      state: { title: title || "Untitled snippet", language, code },
-    });
+    setLoading(true);
+
+    try {
+      const response = await fetch("/api/review", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title: title || "Untitled snippet", code }),
+      });
+      const json = await response.json();
+
+      if (!response.ok || !json.success) {
+        setError(json.message || "Review failed. Please try again.");
+        return;
+      }
+
+      navigate("/review", {
+        state: {
+          title: title || "Untitled snippet",
+          language,
+          code,
+          result: json.data,
+        },
+      });
+    } catch {
+      setError("Could not reach the server. Is the backend running?");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -102,8 +128,13 @@ function Upload() {
         <button type="button" className="ghost-btn" onClick={() => setCode("")}>
           Clear
         </button>
-        <button type="button" className="run-btn" onClick={handleRun}>
-          Run AI Code Review
+        <button
+          type="button"
+          className="run-btn"
+          onClick={handleRun}
+          disabled={loading}
+        >
+          {loading ? "Analyzing..." : "Run AI Code Review"}
         </button>
       </div>
     </div>

@@ -6,6 +6,22 @@ type Finding = {
   level: "warning" | "error";
   title: string;
   message: string;
+  line?: number;
+};
+
+type ReviewResult = {
+  score: number;
+  findings: Finding[];
+  refactoringSuggestions: string[];
+  documentation: string;
+  unitTestStubs: string;
+};
+
+type ReviewState = {
+  title?: string;
+  language?: string;
+  code?: string;
+  result?: ReviewResult;
 };
 
 const sampleCode = `function add(a: number, b: number) {
@@ -15,29 +31,33 @@ const sampleCode = `function add(a: number, b: number) {
 
 console.log(add(2, 3))`;
 
-// TODO: replace with the response of POST /api/snippets/:id/review
-const findings: Finding[] = [
-  {
-    id: 1,
-    level: "warning",
-    title: "Use const instead of var",
-    message: "var is function-scoped and can cause bugs. Prefer const or let.",
-  },
-  {
-    id: 2,
-    level: "error",
-    title: "Missing input validation",
-    message:
-      "The function does not check that the arguments are valid numbers.",
-  },
-];
-
-const suggestedFix = `function add(a: number, b: number): number {
-  const result = a + b
-  return result
-}`;
-
-const score = 88;
+// Shown only when the page is opened directly, without running a review
+const sampleResult: ReviewResult = {
+  score: 88,
+  findings: [
+    {
+      id: 1,
+      level: "warning",
+      title: "Use const or let instead of var",
+      message:
+        "var is function-scoped and can cause bugs. Prefer const or let.",
+      line: 2,
+    },
+    {
+      id: 2,
+      level: "warning",
+      title: "Remove console.log",
+      message: "Debug logging should not be left in production code.",
+      line: 5,
+    },
+  ],
+  refactoringSuggestions: [
+    "Replace var with const (or let if the value changes).",
+    "Remove console.log calls or replace them with a proper logger.",
+  ],
+  documentation: "",
+  unitTestStubs: "",
+};
 
 function ScoreCircle({ value }: { value: number }) {
   const radius = 34;
@@ -82,24 +102,23 @@ function ScoreCircle({ value }: { value: number }) {
 
 function Review() {
   const location = useLocation();
-  const state = location.state as {
-    title?: string;
-    language?: string;
-    code?: string;
-  } | null;
+  const state = location.state as ReviewState | null;
 
   const title = state?.title || "sample.ts";
   const language = state?.language || "typescript";
   const code = state?.code || sampleCode;
+  const result = state?.result || sampleResult;
+
+  const flaggedLines = new Set(result.findings.map((f) => f.line));
 
   return (
     <div>
       <div className="review-header">
-        <ScoreCircle value={score} />
+        <ScoreCircle value={result.score} />
         <div className="review-header-text">
           <h2>AI Audit: {title}</h2>
           <p>
-            Language: {language} • {findings.length} findings
+            Language: {language} • {result.findings.length} findings
           </p>
         </div>
         <div className="review-actions">
@@ -117,7 +136,12 @@ function Review() {
           <h3>Source Code</h3>
           <pre className="code-block">
             {code.split("\n").map((line, i) => (
-              <div key={i} className="code-line">
+              <div
+                key={i}
+                className={
+                  flaggedLines.has(i + 1) ? "code-line flagged" : "code-line"
+                }
+              >
                 <span className="line-number">{i + 1}</span>
                 <span>{line}</span>
               </div>
@@ -126,20 +150,31 @@ function Review() {
         </div>
 
         <div className="review-side">
-          {findings.map((f) => (
+          {result.findings.length === 0 && (
+            <div className="no-issues">No issues found. Great job!</div>
+          )}
+
+          {result.findings.map((f) => (
             <div key={f.id} className={`finding ${f.level}`}>
               <p className="finding-tag">
                 {f.level === "error" ? "Critical" : "Warning"}
+                {f.line ? ` • Line ${f.line}` : ""}
               </p>
               <h4>{f.title}</h4>
               <p>{f.message}</p>
             </div>
           ))}
 
-          <div className="finding fix">
-            <p className="finding-tag">Recommended Refactored Code</p>
-            <pre className="fix-code">{suggestedFix}</pre>
-          </div>
+          {result.refactoringSuggestions.length > 0 && (
+            <div className="finding fix">
+              <p className="finding-tag">Recommended Refactoring</p>
+              <ul className="fix-list">
+                {result.refactoringSuggestions.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </div>
     </div>
