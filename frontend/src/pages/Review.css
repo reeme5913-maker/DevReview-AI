@@ -147,3 +147,26 @@
   font-family: Consolas, "Courier New", monospace;
   font-size: 12px;
 }
+.code-line.flagged {
+  background: rgba(245, 158, 11, 0.18);
+}
+
+.fix-list {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+  color: #475569;
+}
+
+.fix-list li {
+  margin-bottom: 6px;
+}
+
+.no-issues {
+  background: #fff;
+  border: 2px solid #22c55e;
+  border-radius: 12px;
+  padding: 16px;
+  color: #15803d;
+  font-size: 14px;
+}
