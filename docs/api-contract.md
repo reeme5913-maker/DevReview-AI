@@ -1,125 +1,42 @@
 # API Contract
 
 Base URL: `/api`
-All requests and responses use JSON, except file upload (multipart/form-data).
+
+All requests and responses use JSON.
 Protected routes need this header: `Authorization: Bearer <token>`
+
 All responses use this format:
 
 ```json
 { "success": true, "message": "Description", "data": {} }
 ```
 
-## On errors, `success` is `false` and `data` is omitted.
+On errors `success` is `false`, `data` is omitted and `message` explains what went wrong.
 
-## Auth
-
-### POST /api/auth/register
-
-Request:
-
-```json
-{ "name": "Reem", "email": "reem@example.com", "password": "123456" }
-```
-
-Response (201):
-
-```json
-{
-  "message": "User created",
-  "user": { "id": "u1", "name": "Reem", "email": "reem@example.com" }
-}
-```
-
-### POST /api/auth/login
-
-Request:
-
-```json
-{ "email": "reem@example.com", "password": "123456" }
-```
-
-Response (200):
-
-```json
-{
-  "token": "jwt_token_here",
-  "user": { "id": "u1", "name": "Reem", "email": "reem@example.com" }
-}
-```
-
-### GET /api/auth/me (protected)
-
-Response (200):
-
-```json
-{ "id": "u1", "name": "Reem", "email": "reem@example.com" }
-```
+Status codes: 400 bad request, 401 not logged in, 403 not allowed, 404 not found, 500 server error.
 
 ---
 
-## Snippets (all protected)
+## Status: what is implemented
 
-### POST /api/snippets
+| Endpoint                             | Status                               |
+| ------------------------------------ | ------------------------------------ |
+| GET /api/health                      | Done                                 |
+| POST /api/review                     | Done (rule-based analysis)           |
+| GET /api/snippets                    | Done (returns an empty list for now) |
+| POST, GET /:id, DELETE /api/snippets | In progress                          |
+| /api/auth/register, /login, /me      | In progress                          |
 
-Upload a code snippet. Send as multipart/form-data (file) OR JSON (pasted code).
-JSON request:
+---
 
-```json
-{
-  "title": "Login function",
-  "language": "javascript",
-  "code": "function login() {}"
-}
-```
+## Health
 
-Response (201):
-
-```json
-{
-  "id": "s1",
-  "title": "Login function",
-  "language": "javascript",
-  "code": "function login() {}",
-  "createdAt": "2026-12-01T10:00:00Z"
-}
-```
-
-### GET /api/snippets
-
-List the current user's snippets.
-Response (200):
-
-```json
-[
-  {
-    "id": "s1",
-    "title": "Login function",
-    "language": "javascript",
-    "createdAt": "2026-12-01T10:00:00Z"
-  }
-]
-```
-
-### GET /api/snippets/:id
+### GET /api/health
 
 Response (200):
 
 ```json
-{
-  "id": "s1",
-  "title": "Login function",
-  "language": "javascript",
-  "code": "function login() {}",
-  "createdAt": "2026-12-01T10:00:00Z"
-}
-```
-
-### DELETE /api/snippets/:id
-
-Response (200):
-
-```json
-{ "message": "Snippet deleted" }
+{ "success": true, "message": "DevReview AI API is running", "status": "OK" }
 ```
 
 ---
@@ -168,12 +85,113 @@ Response (400) when `code` is missing:
 { "success": false, "message": "Field 'code' is required" }
 ```
 
-Note: the analysis is currently rule-based and can be replaced by an AI model without changing this contract.
+Note: the analysis is currently rule-based (var, console.log, any, ==, eval, long lines). It can be replaced by an AI model without changing this contract.
 
 ---
 
+## Snippets (protected once authentication is ready)
+
+### GET /api/snippets
+
+Response (200):
+
 ```json
-{ "error": "Message describing what went wrong" }
+{ "success": true, "message": "Snippets retrieved successfully", "data": [] }
 ```
 
-Status codes: 400 bad request, 401 not logged in, 403 not allowed, 404 not found, 500 server error.
+### POST /api/snippets
+
+Save a code snippet.
+
+Request:
+
+```json
+{
+  "title": "Login function",
+  "language": "javascript",
+  "code": "function login() {}"
+}
+```
+
+Response (201):
+
+```json
+{
+  "success": true,
+  "message": "Snippet created",
+  "data": {
+    "_id": "s1",
+    "title": "Login function",
+    "language": "javascript",
+    "code": "function login() {}",
+    "createdAt": "2026-12-01T10:00:00Z"
+  }
+}
+```
+
+### GET /api/snippets/:id
+
+Returns one snippet in `data`.
+
+### DELETE /api/snippets/:id
+
+Response (200):
+
+```json
+{ "success": true, "message": "Snippet deleted" }
+```
+
+---
+
+## Auth
+
+### POST /api/auth/register
+
+Request:
+
+```json
+{ "name": "Reem", "email": "reem@example.com", "password": "123456" }
+```
+
+Response (201):
+
+```json
+{
+  "success": true,
+  "message": "User created",
+  "data": { "id": "u1", "name": "Reem", "email": "reem@example.com" }
+}
+```
+
+### POST /api/auth/login
+
+Request:
+
+```json
+{ "email": "reem@example.com", "password": "123456" }
+```
+
+Response (200):
+
+```json
+{
+  "success": true,
+  "message": "Login successful",
+  "data": {
+    "token": "jwt_token_here",
+    "user": { "id": "u1", "name": "Reem", "email": "reem@example.com" }
+  }
+}
+```
+
+### GET /api/auth/me (protected)
+
+Response (200):
+
+```json
+{
+  "success": true,
+  "message": "Current user",
+  "data": { "id": "u1", "name": "Reem", "email": "reem@example.com" }
+}
+```
