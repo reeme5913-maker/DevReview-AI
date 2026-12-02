@@ -9,6 +9,7 @@
   "dependencies": {
     "dotenv": "^18.0.10",
     "express": "^4.21.2",
-    "mongoose": "^9.13.1"
+    "mongoose": "^9.13.1",
+    "multer": "^2.5.0"
   }
 }
