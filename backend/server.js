@@ -26,6 +26,16 @@ app.get("/api/health", (req, res) => {
 app.use("/api/snippets", snippetRoutes);
 app.use("/api/review", reviewRoutes);
 
+// Global Error Handling Middleware
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+
+  res.status(err.status || 500).json({
+    success: false,
+    message: err.message || "Internal Server Error"
+  });
+});
+
 // Start Server After Database Connection
 const startServer = async () => {
   await connectDB();
