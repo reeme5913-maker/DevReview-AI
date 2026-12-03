@@ -1,0 +1,61 @@
+.code-map {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.code-map h3 {
+  margin: 0 0 12px;
+}
+
+.code-map svg {
+  display: block;
+  background: #f8fafc;
+  border-radius: 8px;
+}
+
+.map-bar {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: grow-bar 0.5s ease-out both;
+}
+
+@keyframes grow-bar {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.map-legend {
+  display: flex;
+  gap: 16px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 6px;
+}
+
+.dot.ok {
+  background: #c7d2fe;
+}
+
+.dot.warning {
+  background: #f59e0b;
+}
+
+.dot.error {
+  background: #ef4444;
+}
