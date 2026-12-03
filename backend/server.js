@@ -1,3 +1,4 @@
+require("dotenv").config();
 const express = require("express");
 const snippetRoutes = require("./src/routes/snippetRoutes");
 const reviewRoutes = require("./src/routes/reviewRoutes");
