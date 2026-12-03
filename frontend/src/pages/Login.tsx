@@ -9,18 +9,36 @@ function Login() {
   const [error, setError] = useState("");
   const navigate = useNavigate();
 
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
+   const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault()
 
     if (!email || !password) {
-      setError("Please enter your email and password.");
-      return;
+      setError('Please enter your email and password.')
+      return
     }
 
-    setError("");
-    // TODO: replace with a real call to POST /api/auth/login when the backend is ready
-    navigate("/dashboard");
-  };
+    setError('')
+
+    try {
+      const response = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      })
+      const json = await response.json()
+
+      if (!response.ok) {
+        setError(json.error || 'Login failed. Please try again.')
+        return
+      }
+
+      localStorage.setItem('token', json.token)
+      localStorage.setItem('user', JSON.stringify(json.user))
+      navigate('/dashboard')
+    } catch {
+      setError('Could not reach the server. Is the backend running?')
+    }
+  }
 
   return (
     <div className="login-wrapper">
