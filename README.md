@@ -7,18 +7,25 @@ Graduation capstone project, Digital Egypt Pioneers Initiative (DEPI).
 ## What works today
 
 | Area                                                                                                                  | Status                         |
-| --------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| --------------------------------------------------------------------------------------------------------------------- | ------------------------------ | --- |
 | Frontend: Landing, Login, Dashboard, Upload, Review, Docs and Tests pages                                             | Done                           |
 | Code review: `POST /api/review` returns a score, findings, refactoring suggestions, documentation and Jest test stubs | Done (rule-based analysis)     |
 | Review page: SVG code map of the uploaded code with CSS animations                                                    | Done                           |
 | Docs and Tests pages show the real result of the review, with copy and download                                       | Done                           |
-| Backend: MongoDB Atlas connection, snippet upload and retrieval endpoints, JWT auth endpoints                         | Merged, being integrated       |
-| Frontend Login page connected to the auth API                                                                         | Not yet                        |
+| Backend: MongoDB Atlas connection, snippet upload and retrieval endpoints                                             | Merged                         |
+| Auth: JWT login (`POST /api/auth/login`, `GET /api/auth/me`) for a single demo user, no registration yet              | Done (demo)                    |
+| Frontend Login page connected to the auth API                                                                         | Done (demo user only)          |     |
 | Dashboard figures and the Projects, Team, GitHub and Settings pages                                                   | Static demo data               |
 | Unit tests (Jest and React Testing Library)                                                                           | 7 test files, 24 tests         |
 | Docker Compose                                                                                                        | Written, needs a full test run |
 
 ### About the "AI" review
+
+### Known limitations
+
+- Login works for one demo user only (no registration yet) and users are not stored in the database.
+- The `/api/snippets` endpoints are not protected by authentication yet.
+- Dashboard figures and the Projects, Team, GitHub and Settings pages use static demo data.
 
 The current analysis is **rule-based**. It detects `var`, `console.log`, the `any` type, `==`, `eval` and very long lines, and it builds documentation and test stubs from the function names it finds. It is designed so the analyzer (`backend/src/services/analyzer.js`) can be replaced by a call to an AI model without changing the API or the frontend.
 
